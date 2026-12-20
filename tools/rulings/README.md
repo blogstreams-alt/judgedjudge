@@ -32,6 +32,11 @@ No opinion text and no addresses are stored.
    listed at the top of the file. Each cron loads one bundle a minute; progress is in
    `rulings/_ingest/lane-<n>.json`. When every lane says `done`, delete the Worker, its
    cron triggers and the temporary branch.
+   Cron triggers need the account's workers.dev subdomain to exist (it does now);
+   workers.dev access stays off for both Workers.
+
+Last load: 2026-12-20, CourtListener 2026-09-30 release: 1,444,616 rulings, 6,974 judges,
+2,044,247 judge links, 82 MB in R2, 6,974 rows in `judge_ruling_files`.
 
 ## Output in R2
 
