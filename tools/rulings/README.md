@@ -1,5 +1,18 @@
 # Rulings loader
 
+**Rulings now go on the chain by zone: see [CHAIN-ZONES.md](CHAIN-ZONES.md).** The steps below
+built the first, untagged load (`rulings/v1/`), which is superseded by `rulings/v2/`, replayed from the chain.
+
+Zone chain steps, once per CourtListener release:
+
+1. `python3 tools/rulings/sitting_sets.py data sets` (needs positions.csv, people_full.csv, courts_full.csv,
+   courthouses.csv and the panel/joined/opinions/clusters TSVs in `data/`)
+2. `tools/rulings/run_tag.sh sets facts small`, then `... facts opinion-clusters clusters`,
+   `... facts dockets dockets`, `... facts opinions opinions` (one streamed, fingerprinted pass each)
+3. `python3 tools/rulings/assemble.py facts sets zones [--root chainroot]`
+4. `python3 tools/rulings/chain_zones.py seal ...` per zone, then `verify`
+5. `python3 tools/rulings/replay.py chainroot replayed`, then upload with `ingest-worker.js`
+
 Builds one gzipped JSON file per judge from CourtListener's public bulk data and loads
 them into the `judgedjudge-data` R2 bucket, with a one-row-per-judge lookup table
 (`judge_ruling_files`) in the `judgedjudge-search` D1 database.

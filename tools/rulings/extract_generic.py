@@ -12,7 +12,8 @@ head = next(r); ix = {k: i for i, k in enumerate(head)}
 sel = [ix[c] for c in cols]
 ii = ix[idcol] if idcol else None
 clean = lambda s: s.replace("\t", " ").replace("\n", " ").replace("\r", " ")
-sys.stdout.write("\t".join(cols) + "\n")
+rownum = "--rownum" in sys.argv
+sys.stdout.write("\t".join((["row"] if rownum else []) + cols) + "\n")
 n = bad = kept = 0
 for row in r:
     n += 1
@@ -23,6 +24,6 @@ for row in r:
             if int(row[ii]) not in only: continue
         except ValueError:
             continue
-    sys.stdout.write("\t".join(clean(row[i]) for i in sel) + "\n"); kept += 1
+    sys.stdout.write("\t".join(([str(n)] if rownum else []) + [clean(row[i]) for i in sel]) + "\n"); kept += 1
     if n % 2000000 == 0: print("rows", n, "kept", kept, "bad", bad, file=sys.stderr, flush=True)
 print("done rows", n, "kept", kept, "bad", bad, file=sys.stderr)
