@@ -2,8 +2,8 @@
  "chain": "judgedjudge.com",
  "version": 17,
  "label": "Totals worked out from the documents",
- "sealed_at": "2026-12-26T13:58:18Z",
- "prev": "502e4a7d78497c557afa31dd0253154c47c29f79d75c5e289f4d0c893a10fccb",
+ "sealed_at": "2026-12-26T14:04:15Z",
+ "prev": "a2e2487991d5dbe4376e3588b849bf2c8e678b7abfc1b76a452fddf7395bcce8",
  "sources": [],
  "facts": {
   "key": "chain/v2/facts/000017.jsonl.gz",
@@ -325,5 +325,5 @@
    ]
   }
  ],
- "hash": "50dee12fc8898f7cb4bb8617f0497e28876af823dd362426a38a73c42eecf2c9"
+ "hash": "6ff565dd905d8af837c6853298e65d155b35acdf07a07c0b462cecf0a95745df"
 }
