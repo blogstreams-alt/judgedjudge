@@ -1,12 +1,3 @@
-# Timestamps
+Timestamps for the published chain versions, made with [OpenTimestamps](https://opentimestamps.org).
 
-Each `.json` here is a copy of one version file of the judgedjudge.com chain. The `.ots` next to it is an
-[OpenTimestamps](https://opentimestamps.org) proof that the file existed by a certain date.
-
-```
-pip install opentimestamps-client
-ots verify 000017.json.ots
-```
-
-- `first/`: the first chain, `chain/` on the site
-- `v2/`: the current chain, `chain/v2/` on the site
+To check one, keep the `.json` and its `.json.ots` in the same folder and run `ots verify <file>.json.ots`.
