@@ -5,7 +5,7 @@ Each `.json` here is a copy of one version file of the judgedjudge.com chain. Th
 
 ```
 pip install opentimestamps-client
-ots verify 000030.json.ots
+ots verify 000017.json.ots
 ```
 
 - `first/`: the first chain, `chain/` on the site
