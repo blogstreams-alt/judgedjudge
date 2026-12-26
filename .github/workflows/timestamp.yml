@@ -1,0 +1,36 @@
+# Timestamps the latest chain version with OpenTimestamps, so its date can be checked without trusting this site.
+# Only the file's fingerprint leaves this repo. Runs when a version file is added under anchors/ on this branch.
+name: timestamp
+on:
+  push:
+    branches: [chain-anchors]
+    paths: ["anchors/**"]
+permissions:
+  contents: write
+concurrency: timestamp
+jobs:
+  stamp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install opentimestamps-client==0.7.2
+      - name: Stamp new files, complete older proofs
+        run: |
+          find anchors -name '*.json' | while read -r f; do
+            [ -f "$f.ots" ] || ots stamp "$f"
+          done
+          find anchors -name '*.ots' | while read -r f; do
+            ots upgrade "$f" || true
+          done
+          find anchors -name '*.bak' -delete
+      - name: Save the proofs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add anchors
+          git diff --cached --quiet || git commit -m "Add timestamp proofs"
+          git push

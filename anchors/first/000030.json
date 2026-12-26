@@ -1,0 +1,32 @@
+{
+ "chain": "judgedjudge.com",
+ "version": 30,
+ "label": "Every document collected, by fingerprint",
+ "sealed_at": "2026-12-26T13:16:28Z",
+ "prev": "c52459215cb5ac79986adc0bf37a2d72ceedf52173a39181064be9f480799b80",
+ "sources": [],
+ "facts": {
+  "key": "chain/facts/000030.jsonl.gz",
+  "sha256": "74420f89d2d2a4256b5b578f1c2a01dd2b605f9aca4905db839d008cfd29cac0",
+  "count": 0,
+  "replacements": 0
+ },
+ "site": {
+  "archive_key": "code/5a082fd28eabb0851ae8fb2e37d3b653554e8ba9f5ffb1d9cedf6c84e6236d46.tar.gz",
+  "sha256": "5a082fd28eabb0851ae8fb2e37d3b653554e8ba9f5ffb1d9cedf6c84e6236d46",
+  "files": 49,
+  "changes": [
+   "Added a Donors tab: committees that give to federal candidates since 1979, outside spending, and who paid for House members' trips",
+   "Added the money each sitting member of Congress got from committees to their page",
+   "Added a Documents page: every document collected, by fingerprint, linked to the official copy and to the pages that use it"
+  ]
+ },
+ "notes": "Every document collected so far, by fingerprint, size, official address and tags, checked against the stored files by size. The copies are kept and not served. Site: the Donors pages, made from money/v1 (donors.json SHA-256 7f509265166c2750cf5b24501339f1ecccc60a82ced7f6d27bbba8e799d15fec, members.json SHA-256 ed257da4be8c52bf88a43e3b3dac556168a171cb225c080265351891d323f954).",
+ "documents": {
+  "key": "chain/documents/000030.jsonl.gz",
+  "sha256": "5afdb642f30e6bb372f3ffca10fed400ff163d4535b367ec32afefcc7eafdb0e",
+  "count": 33803,
+  "bytes": 59518146431
+ },
+ "hash": "f25d29328772b95e6ca0642084ff11f3d87986a22e377c79fe54b9fe93249f10"
+}
